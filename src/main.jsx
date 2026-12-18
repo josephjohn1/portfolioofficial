@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import portrait from '../assets/joseph-john.png';
 import exterior from '../assets/portfolio-experiment-exterior.jpg';
 import interior from '../assets/portfolio-experiment-interior.jpg';
@@ -69,6 +70,7 @@ function App() {
 
   return (
     <>
+      <Analytics />
       <a className="skip" href="#main">Skip to content</a>
       <header className="shell header" id="top">
         <a className="brand" href="#top">Joseph John<span>.</span></a>
