@@ -8,7 +8,13 @@ import { projects } from './projects.js';
 
 const email = 'josephjohnpowath@gmail.com';
 const experiment = 'https://josephjportfolioexp1.vercel.app/';
-const filters = [['all', 'All projects'], ['professional', 'Professional'], ['academic', 'Academic']];
+const filters = [
+  ['all', 'All projects'],
+  ['professional', 'Professional'],
+  ['academic', 'Academic'],
+];
+const developmentProjects = projects.filter(project => project.group === 'development');
+const otherProjects = projects.filter(project => project.group !== 'development');
 
 function Tags({ items }) {
   return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>;
@@ -27,10 +33,26 @@ function ProjectArtwork({ style }) {
   </div>;
 }
 
+function ProjectCard({ project }) {
+  const artwork = project.group === 'academic' ? 'academic' : project.tools.includes('React Native') ? 'mobile' : 'web';
+  return (
+    <article className="project-card">
+      <ProjectArtwork style={artwork} />
+      <div className="card-copy">
+        <p className="eyebrow">{project.type}{project.team && <> <span /> {project.team}</>}</p>
+        <h4>{project.title}</h4>
+        <p>{project.summary}</p>
+        <Tags items={project.tools} />
+        <details><summary>Project context</summary><p>{project.context}</p></details>
+      </div>
+    </article>
+  );
+}
+
 function App() {
   const main = useRef(null);
   const [filter, setFilter] = useState('all');
-  const visibleProjects = filter === 'all' ? projects : projects.filter(project => project.group === filter);
+  const visibleProjects = filter === 'all' ? otherProjects : otherProjects.filter(project => project.group === filter);
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -91,6 +113,12 @@ function App() {
                 <img className="preview-interior" src={interior} alt="" width="1536" height="1024" />
               </div>
             </a>
+            <section className="development-projects" aria-labelledby="development-title">
+              <div className="projects-header"><h3 id="development-title">Under Development Projects</h3></div>
+              <div className="project-grid">
+                {developmentProjects.map(project => <ProjectCard key={project.id} project={project} />)}
+              </div>
+            </section>
             <div className="projects-header">
               <h3>More projects</h3>
               <div className="filters" role="group" aria-label="Filter projects">
@@ -98,16 +126,7 @@ function App() {
               </div>
             </div>
             <div className="project-grid">
-              {visibleProjects.map(project => <article className="project-card" key={project.id}>
-                <ProjectArtwork style={project.group === 'academic' ? 'academic' : project.tools.includes('React Native') ? 'mobile' : 'web'} />
-                <div className="card-copy">
-                  <p className="eyebrow">{project.type} <span /> {project.team}</p>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <Tags items={project.tools} />
-                  <details><summary>Project context</summary><p>{project.context}</p></details>
-                </div>
-              </article>)}
+              {visibleProjects.map(project => <ProjectCard key={project.id} project={project} />)}
             </div>
           </div>
         </section>

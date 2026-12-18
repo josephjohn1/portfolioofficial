@@ -24,7 +24,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; line-height: 1.6; }
-h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, h4, p, figure { margin: 0; }
 a { color: inherit; }
 button { font: inherit; }
 img { display: block; max-width: 100%; }
@@ -110,6 +110,7 @@ h2 { font-size: clamp(2.3rem, 5vw, 4.1rem); line-height: 1; letter-spacing: -.07
 .filters button { cursor: pointer; background: transparent; color: #464861; border: 1px solid #cccbdf; border-radius: 999px; padding: .35rem .65rem; font-size: .83rem; }
 .filters button[aria-pressed="true"] { background: #242744; color: white; border-color: #242744; }
 .project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.development-projects .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .project-card { background: #fff; border: 1px solid #dbdbe6; border-radius: 1rem; overflow: hidden; }
 .project-art { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 9rem; overflow: hidden; background: #c6c9fa; }
 .project-art.mobile { background: #c9edb4; }
@@ -130,7 +131,7 @@ h2 { font-size: clamp(2.3rem, 5vw, 4.1rem); line-height: 1; letter-spacing: -.07
 .art-tiles i { flex: 1; height: .5rem; background: #d1d3f8; }
 .card-copy { padding: 1rem; }
 .card-copy .eyebrow { color: #4b438d; font-size: .72rem; letter-spacing: .075em; }
-.card-copy h3 { margin: .35rem 0 .5rem; font-size: 1.35rem; line-height: 1.12; letter-spacing: -.035em; }
+.card-copy h4 { margin: .35rem 0 .5rem; font-size: 1.35rem; line-height: 1.12; letter-spacing: -.035em; }
 .card-copy > p:not(.eyebrow), details p { color: #51536a; }
 .card-copy .tags li { border-color: #d8d7ec; background: #f3f2fb; }
 details { margin-top: .8rem; border-top: 1px solid #e0e0ed; padding-top: .65rem; }
@@ -156,7 +157,7 @@ details p { margin-top: .4rem; }
   .hero-art { aspect-ratio: 1.45; max-height: 19rem; }
   .portrait { width: min(42%, 9rem); }
   .preview { grid-row: 1; }
-  .project-grid { grid-template-columns: 1fr; }
+  .project-grid, .development-projects .project-grid { grid-template-columns: 1fr; }
   .contact .button { justify-self: start; }
 }
 @media (prefers-reduced-motion: no-preference) {

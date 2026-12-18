@@ -1,5 +1,23 @@
 export const projects = [
   {
+    id: 'oneflock-syro',
+    title: 'OneFlock Syro',
+    type: 'Community web app',
+    group: 'development',
+    tools: ['Node.js', 'SQLite', 'WebGL'],
+    summary: 'A community app for Kerala’s Syro-Malabar Catholics with parish-based sign-up, moderated posts, and an interactive 3D chapel.',
+    context: 'I’m building an independent community space with parish selection during registration and a review queue for posts, replies, and prayer requests.',
+  },
+  {
+    id: 'voicepilot',
+    title: 'VoicePilot',
+    type: 'Android voice assistant',
+    group: 'development',
+    tools: ['React Native', 'Expo', 'Whisper'],
+    summary: 'An Android voice assistant prototype with on-device speech recognition for English and Malayalam and spoken replies.',
+    context: 'The prototype explores hands-free navigation in supported apps. VoicePilot asks for approval before taking actions across apps.',
+  },
+  {
     "id": "mapper",
     "title": "Mapper",
     "type": "Mobile application",
